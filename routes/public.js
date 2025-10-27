@@ -36,7 +36,7 @@ router.post("/login", async (req, res) => {
     const user = await prisma.user.findUnique({
       where: { email: userInfo.email },
     });
-    // Verifica se o ususario existe
+    // Verifica se o usuario existe
     if (!user) {
       return res.status(404).json("Usuario nao encontrado");
     }
